@@ -17,12 +17,23 @@ if (process.env.JWT_SECRET.length < 32) throw new Error('JWT_SECRET must be at l
 const supabase = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, {
   auth: { persistSession: false, autoRefreshToken: false }
 });
+// const app = express();
+// app.use(express.json({ limit: '10kb' }));
+// app.use(cors({
+//   origin: process.env.CORS_ORIGIN ? process.env.CORS_ORIGIN.split(',').map(x => x.trim()) : false
+// }));
+
 const app = express();
+
+// Trust Render's reverse proxy
+app.set('trust proxy', 1);
+
 app.use(express.json({ limit: '10kb' }));
 app.use(cors({
-  origin: process.env.CORS_ORIGIN ? process.env.CORS_ORIGIN.split(',').map(x => x.trim()) : false
+  origin: process.env.CORS_ORIGIN
+    ? process.env.CORS_ORIGIN.split(',').map(x => x.trim())
+    : false
 }));
-
 const loginLimiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 10, standardHeaders: true, legacyHeaders: false });
 const revealLimiter = rateLimit({ windowMs: 60 * 1000, limit: 20, standardHeaders: true, legacyHeaders: false });
 
