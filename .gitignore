@@ -1,0 +1,5 @@
+node_modules/
+.env
+credentials.csv
+.DS_Store
+dist/

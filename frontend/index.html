@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#10251e" />
+  <title>Secret Santa — The Christmas Circle</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Mountains+of+Christmas:wght@700&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+  <!-- Background Christmas Music -->
+  <audio id="backgroundMusic" loop preload="auto">
+    <source src="/song.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="snow" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-icon">✦</span>
+      NORTH POLE
+      <span class="brand-small">/ SECRET SANTA</span>
+    </div>
+    <div class="year">HOLIDAY EDITION · 2026</div>
+  </header>
+
+  <main>
+
+    <section class="hero">
+      <div class="eyebrow">
+        <span></span> A LITTLE MAGIC IS IN THE AIR <span></span>
+      </div>
+
+      <h1>The Christmas<br><em>Circle</em></h1>
+
+      <p class="intro">
+        One circle. Nineteen surprises. A little holiday magic.<br>
+        Sign in to discover who you're making smile this Christmas.
+      </p>
+    </section>
+
+    <section class="panel login-panel" id="loginPanel">
+
+      <div class="panel-heading">
+        <div class="ornament">🎁</div>
+        <div>
+          <div class="kicker">YOUR INVITATION</div>
+          <h2>Enter the circle</h2>
+        </div>
+      </div>
+
+      <form id="loginForm">
+
+        <label for="email">WORK EMAIL</label>
+
+        <input id="email" type="email" placeholder="you@company.com" autocomplete="username" required>
+
+        <label for="passcode">
+          YOUR SECRET PASSCODE
+          <span>6 HEX CHARACTERS</span>
+        </label>
+
+        <input id="passcode" type="text" placeholder="e.g. A3F91C" maxlength="6" pattern="[0-9a-fA-F]{6}"
+          autocomplete="one-time-code" required>
+
+        <button class="primary" type="submit">
+          UNWRAP THE MAGIC <span>→</span>
+        </button>
+
+        <p class="message" id="loginMessage" role="alert"></p>
+
+      </form>
+
+      <div class="fineprint">
+        Your draw is private. Only you can see your recipient.
+      </div>
+
+    </section>
+
+    <section class="panel wheel-panel hidden" id="wheelPanel">
+
+      <div class="signed-in">
+        <span class="status-dot"></span>
+        <span id="welcomeName">WELCOME</span>
+        <button id="logoutButton" class="logout">SIGN OUT</button>
+      </div>
+
+      <div class="panel-heading center">
+        <div class="ornament">🎄</div>
+        <div>
+          <div class="kicker">THE MOMENT OF MYSTERY</div>
+          <h2>Ready to spin?</h2>
+        </div>
+      </div>
+
+      <p class="wheel-copy">
+        Take a breath, make a wish, and let the Christmas magic choose your Secret Santa surprise.
+      </p>
+
+      <div class="wheel-wrap">
+
+        <div class="pointer"></div>
+
+        <div class="wheel" id="wheel">
+
+          <div class="wheel-names" id="wheelNames" aria-label="Names on the wheel"></div>
+
+          <div class="wheel-inner">
+            <span class="wheel-star">✦</span>
+            <span class="wheel-label">SPIN<br>THE<br>MAGIC</span>
+            <span class="wheel-star">✦</span>
+          </div>
+
+        </div>
+
+        <div class="wheel-hub">✦</div>
+
+      </div>
+
+      <div class="wheel-note" id="wheelNote">
+        19 names · one magical reveal
+      </div>
+
+      <button class="primary spin-button" id="spinButton">
+        SPIN THE WHEEL <span>✧</span>
+      </button>
+
+      <div class="result hidden" id="result" aria-live="polite">
+
+        <div class="result-confetti">✦　❄　✦</div>
+
+        <div class="kicker">
+          YOUR SECRET SANTA RECIPIENT IS
+        </div>
+
+        <div class="recipient" id="recipientName"></div>
+
+        <p>
+          Shhh… it's a secret! Make their Christmas wonderful. 🎁
+        </p>
+
+      </div>
+
+      <p class="message" id="spinMessage" role="alert"></p>
+
+    </section>
+
+    <footer>
+      <span>MADE WITH <b>♥</b> & A DASH OF CHRISTMAS MAGIC</span>
+      <span>✧ &nbsp; KEEP THE SECRET &nbsp; ✧</span>
+    </footer>
+
+  </main>
+
+  <script type="module" src="/main.js"></script>
+
+</body>
+
+</html>
